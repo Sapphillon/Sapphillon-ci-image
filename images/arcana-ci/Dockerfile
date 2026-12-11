@@ -16,8 +16,7 @@ RUN apt-get update \
 RUN set -eu; \
     case "$(uname -m)" in \
         x86_64) binstall_arch=x86_64; binstall_sha256=c8e8f2b51819b8b58603d38419898a610b9e571182a3344afe5e728004c62609 ;; \
-        aarch64|arm64) binstall_arch=aarch64; binstall_sha256=0c68315ba8b896fdcade22d1b570466a5c0f042bf16f7ca7f45a1cec6b47157f ;; \
-        *) echo "unsupported architecture: $(uname -m)" >&2; exit 1 ;; \
+        *) echo "unsupported architecture: $(uname -m) (arcana-ci supports x86_64 only)" >&2; exit 1 ;; \
     esac; \
     curl -L --proto '=https' --tlsv1.2 -sSf \
         "https://github.com/cargo-bins/cargo-binstall/releases/download/v${CARGO_BINSTALL_VERSION}/cargo-binstall-${binstall_arch}-unknown-linux-musl.tgz" \
