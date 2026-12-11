@@ -8,6 +8,8 @@ Each image lives in its own directory under `images/`. The directory name become
 
 ```text
 images/
+├── arcana-ci/
+│   └── Dockerfile
 └── rust-protobuf/
     └── Dockerfile
 ```
@@ -19,6 +21,14 @@ ghcr.io/sapphillon/rust-protobuf
 ```
 
 ## Available images
+
+### arcana-ci
+
+x86_64-only Rust 1.100.1 image for Arcana CI with `rustfmt`, `clippy`, `llvm-tools-preview`, the `x86_64-unknown-linux-musl` target, `cargo-make`, `cargo-llvm-cov`, `cargo-deny` 0.21.0, and the system build tools used by the Arcana workflows pre-installed.
+
+```bash
+docker pull ghcr.io/sapphillon/arcana-ci:latest
+```
 
 ### rust-protobuf
 
@@ -47,6 +57,8 @@ jobs:
       - name: Build your Rust project
         run: cargo build --release
 ```
+
+For a private package, `GITHUB_TOKEN` can pull the image from another repository only after that repository is granted read access in the package settings; otherwise use a PAT with `read:packages` or make the package public.
 
 ## Adding an image
 
