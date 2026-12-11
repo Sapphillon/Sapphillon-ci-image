@@ -10,7 +10,9 @@ Each image lives in its own directory under `images/`. The directory name become
 images/
 ├── arcana-ci/
 │   └── Dockerfile
-└── rust-protobuf/
+├── rust-protobuf/
+│   └── Dockerfile
+└── sapphillon-next-ci/
     └── Dockerfile
 ```
 
@@ -28,6 +30,14 @@ x86_64-only Rust 1.100.1 image for Arcana CI with `rustfmt`, `clippy`, `llvm-too
 
 ```bash
 docker pull ghcr.io/sapphillon/arcana-ci:latest
+```
+
+### sapphillon-next-ci
+
+x86_64-only Rust 1.100.1 image for Sapphillon-Next CI with `rustfmt`, `clippy`, `llvm-tools-preview`, the `x86_64-unknown-linux-musl` target, `cargo-make`, `cargo-llvm-cov`, `cargo-deny` 0.21.0, and the system build tools used by the Sapphillon-Next workflows pre-installed.
+
+```bash
+docker pull ghcr.io/sapphillon/sapphillon-next-ci:latest
 ```
 
 ### rust-protobuf
