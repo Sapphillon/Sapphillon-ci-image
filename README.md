@@ -1,30 +1,31 @@
-# Sapphillon-ci-image
+# Sapphillon CI Images
 
-Docker images based on Rust with protobuf-compiler pre-installed for CI/CD purposes. Available for both Linux and Windows platforms.
+Docker images for CI/CD, built automatically and published to GitHub Container Registry (ghcr.io).
 
-## Features
+## Repository layout
 
-- Based on the official Rust Docker image
-- Includes `protobuf-compiler` for Protocol Buffers compilation
-- Automatically built and published to GitHub Container Registry (ghcr.io)
-- Available for Linux (latest) and Windows (latest-windows) platforms
+Each image lives in its own directory under `images/`. The directory name becomes the image name.
 
-## Usage
-
-### Linux Image
-
-Pull the Linux image from GitHub Container Registry:
-
-```bash
-docker pull ghcr.io/walkmana-25/sapphillon-ci-image:latest
-# or explicitly
-docker pull ghcr.io/walkmana-25/sapphillon-ci-image:latest-linux
+```text
+images/
+└── rust-protobuf/
+    └── Dockerfile
 ```
 
-Use in your Dockerfile:
+For example, `images/rust-protobuf/Dockerfile` is published as:
 
-```dockerfile
-FROM ghcr.io/walkmana-25/sapphillon-ci-image:latest
+```text
+ghcr.io/sapphillon/rust-protobuf
+```
+
+## Available images
+
+### rust-protobuf
+
+Rust image with `clippy`, `rustfmt`, and `protobuf-compiler` pre-installed.
+
+```bash
+docker pull ghcr.io/sapphillon/rust-protobuf:latest
 ```
 
 Use in GitHub Actions:
@@ -34,63 +35,55 @@ jobs:
   build:
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/walkmana-25/sapphillon-ci-image:latest
+      image: ghcr.io/sapphillon/rust-protobuf:latest
     steps:
       - uses: actions/checkout@v4
       - name: Build your Rust project
         run: cargo build --release
 ```
 
-### Windows Image
+## Adding an image
 
-Pull the Windows image from GitHub Container Registry:
+1. Create a directory under `images/`:
 
-```powershell
-docker pull ghcr.io/walkmana-25/sapphillon-ci-image:latest-windows
-```
+   ```bash
+   mkdir images/my-image
+   ```
 
-Use in your Dockerfile:
+2. Add a `Dockerfile` in that directory:
 
-```dockerfile
-FROM ghcr.io/walkmana-25/sapphillon-ci-image:latest-windows
-```
+   ```text
+   images/my-image/Dockerfile
+   ```
 
-Use in GitHub Actions:
+3. Open a pull request. The workflow builds the image for validation. After merging into `main`, it is pushed to:
 
-```yaml
-jobs:
-  build:
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Build Docker image
-        run: docker build -f Dockerfile.windows .
-```
+   ```text
+   ghcr.io/sapphillon/my-image
+   ```
 
-## Building Locally
+Image directory names must use lowercase letters, numbers, dots, underscores, and hyphens. Each image build uses its own directory as the Docker build context.
 
-### Linux
+## Tags
 
-```bash
-docker build -t sapphillon-ci-image:linux .
-```
+Images pushed from `main` are tagged with:
 
-### Windows
+- `latest`
+- `main`
+- `sha-<commit>`
 
-```powershell
-docker build -t sapphillon-ci-image:windows -f Dockerfile.windows .
-```
+Pull requests build images without pushing them to ghcr.io.
 
-## Verify protobuf-compiler Installation
+## Building locally
 
-### Linux
+Build an image by passing its directory as the Docker build context:
 
 ```bash
-docker run --rm ghcr.io/walkmana-25/sapphillon-ci-image:latest protoc --version
+docker build -t rust-protobuf images/rust-protobuf
 ```
 
-### Windows
+Verify the `rust-protobuf` image:
 
-```powershell
-docker run --rm ghcr.io/walkmana-25/sapphillon-ci-image:latest-windows protoc --version
+```bash
+docker run --rm rust-protobuf protoc --version
 ```
