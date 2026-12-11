@@ -24,7 +24,7 @@ ghcr.io/sapphillon/rust-protobuf
 
 ### arcana-ci
 
-Rust image for Arcana CI with `rustfmt`, `clippy`, `llvm-tools-preview`, the `x86_64-unknown-linux-musl` target, `cargo-make`, `cargo-llvm-cov`, `cargo-deny` 0.21.0, and the system build tools used by the Arcana workflows pre-installed.
+Rust 1.100.1 image for Arcana CI with `rustfmt`, `clippy`, `llvm-tools-preview`, the `x86_64-unknown-linux-musl` target, `cargo-make`, `cargo-llvm-cov`, `cargo-deny` 0.21.0, and the system build tools used by the Arcana workflows pre-installed.
 
 ```bash
 docker pull ghcr.io/sapphillon/arcana-ci:latest

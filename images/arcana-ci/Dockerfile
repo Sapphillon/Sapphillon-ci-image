@@ -1,4 +1,4 @@
-FROM rust:1.90-bookworm
+FROM rust:1.100.1-bookworm
 
 ARG CARGO_BINSTALL_VERSION=1.29.0
 
