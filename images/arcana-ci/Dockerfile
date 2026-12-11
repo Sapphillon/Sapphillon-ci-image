@@ -1,6 +1,7 @@
 FROM rust:1.100.1-bookworm
 
 ARG CARGO_BINSTALL_VERSION=1.29.0
+ARG GH_VERSION=2.107.0
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
@@ -24,6 +25,12 @@ RUN set -eu; \
     echo "${binstall_sha256}  /tmp/cargo-binstall.tgz" | sha256sum -c -; \
     tar -xzf /tmp/cargo-binstall.tgz -C /usr/local/bin cargo-binstall; \
     rm /tmp/cargo-binstall.tgz; \
+    curl -L --proto '=https' --tlsv1.2 -sSf \
+        "https://github.com/cli/cli/releases/download/v${GH_VERSION}/gh_${GH_VERSION}_linux_amd64.tar.gz" \
+        -o /tmp/gh.tgz; \
+    echo "3ff57ee1d323cf8ccb836f8fa4e59b9490aec0ebf596478e90f2ddd796bbb270  /tmp/gh.tgz" | sha256sum -c -; \
+    tar -xzf /tmp/gh.tgz -C /usr/local/bin --strip-components=2 "gh_${GH_VERSION}_linux_amd64/bin/gh"; \
+    rm /tmp/gh.tgz; \
     rustup component add rustfmt clippy llvm-tools-preview; \
     rustup target add x86_64-unknown-linux-musl; \
     cargo binstall --no-confirm cargo-make cargo-llvm-cov cargo-deny@0.21.0; \
